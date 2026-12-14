@@ -1,0 +1,17 @@
+{
+  "name": "com.palacesim.unity",
+  "version": "1.0.0",
+  "displayName": "PalaceSim Unity Runtime Bridge",
+  "description": "Unity runtime bootstrap, TextAsset/Addressables config loader, monotonic server-synced time provider, atomic persistence, and event-driven HUD presenter base for PalaceSim Engine Core.",
+  "unity": "2021.3",
+  "dependencies": {
+    "com.palacesim.core": "1.0.0"
+  },
+  "keywords": [
+    "unity",
+    "simulation",
+    "idle",
+    "rpg",
+    "palace"
+  ]
+}

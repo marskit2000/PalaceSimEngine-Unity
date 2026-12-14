@@ -1,0 +1,88 @@
+{
+  "retainerLevelCost": {
+    "baseCost": 150,
+    "growthMultiplier": 1.11,
+    "linearOffset": 50
+  },
+  "retainerStatFormulas": {
+    "aptitudeMultiplierPerPoint": 0.1,
+    "baseAptitudeXpCost": 100,
+    "aptitudeXpGrowth": 1.15,
+    "baseSkillXpCost": 100,
+    "skillXpGrowth": 1.10,
+    "flatBonusPerSkillLevel": 40
+  },
+  "starBreakthrough": {
+    "maxStarLevel": 5,
+    "shardCostPerStar": [20, 40, 60, 100, 150],
+    "retainerAptitudeBonusPerStar": 3,
+    "retainerMaxLevelBonusPerStar": 20,
+    "retainerStatPercentPerStar": 0.15,
+    "consortBuffPercentBonusPerStar": 0.10,
+    "consortCharmBonusPerStar": 10,
+    "duplicateShardsByRarity": {
+      "UR": 50,
+      "SSR": 30,
+      "SR": 15,
+      "Rare": 10,
+      "Common": 5
+    },
+    "unlockShardCostByRarity": {
+      "UR": 100,
+      "SSR": 60,
+      "SR": 30,
+      "Rare": 20,
+      "Common": 10
+    }
+  },
+  "officialRanks": [
+    {
+      "rankId": 1,
+      "title": "Rank I - Junior Clerk",
+      "requiredPrestige": 0,
+      "maxRetainerLevel": 30,
+      "bonusLevyCharges": 0,
+      "bonusAcademySlots": 0
+    },
+    {
+      "rankId": 2,
+      "title": "Rank II - District Magistrate",
+      "requiredPrestige": 350,
+      "maxRetainerLevel": 50,
+      "bonusLevyCharges": 1,
+      "bonusAcademySlots": 0
+    },
+    {
+      "rankId": 3,
+      "title": "Rank III - Prefectural Governor",
+      "requiredPrestige": 1000,
+      "maxRetainerLevel": 75,
+      "bonusLevyCharges": 1,
+      "bonusAcademySlots": 1
+    },
+    {
+      "rankId": 4,
+      "title": "Rank IV - Provincial Minister",
+      "requiredPrestige": 2500,
+      "maxRetainerLevel": 100,
+      "bonusLevyCharges": 2,
+      "bonusAcademySlots": 1
+    },
+    {
+      "rankId": 5,
+      "title": "Rank V - Grand Secretary",
+      "requiredPrestige": 5500,
+      "maxRetainerLevel": 150,
+      "bonusLevyCharges": 2,
+      "bonusAcademySlots": 2
+    },
+    {
+      "rankId": 6,
+      "title": "Rank VI - Supreme Regent",
+      "requiredPrestige": 12000,
+      "maxRetainerLevel": 250,
+      "bonusLevyCharges": 3,
+      "bonusAcademySlots": 2
+    }
+  ]
+}

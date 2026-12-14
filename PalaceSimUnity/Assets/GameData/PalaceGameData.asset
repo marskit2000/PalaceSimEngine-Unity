@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 827e00feaa6d841b7a23537978ebf01d, type: 3}
+  m_Name: PalaceGameData
+  m_EditorClassIdentifier: PalaceSim.Unity::PalaceSim.Unity.PalaceGameDataAsset
+  gameSettingsJson: {fileID: 4900000, guid: 241bf7624881c41be99db550b2933388, type: 3}
+  retainersJson: {fileID: 4900000, guid: 7154cd67ccd314dec92a6babadfa35ea, type: 3}
+  consortsJson: {fileID: 4900000, guid: 8f8dccfa404a14ab1ba690d00c58d276, type: 3}
+  consortVisitsJson: {fileID: 4900000, guid: efba9ec9d0fe949b1bfdfcd416e14e63, type: 3}
+  levelCurvesJson: {fileID: 4900000, guid: 2060454c19da34ca8ade267128c65920, type: 3}
+  campaignStagesJson: {fileID: 4900000, guid: 7cdf84963c31142c5985767860fdc288, type: 3}
+  gachaBannersJson: {fileID: 4900000, guid: 0724fbf4e66f4414b8aaee69afcf03ad, type: 3}

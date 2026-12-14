@@ -1,0 +1,17 @@
+{
+  "name": "com.palacesim.core",
+  "version": "1.0.0",
+  "displayName": "PalaceSim Engine Core",
+  "description": "Headless, UI-free .NET Standard 2.1 imperial palace management simulation core with BigNumber math, gacha/pity, offline progression, and event bus.",
+  "unity": "2021.3",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "keywords": [
+    "simulation",
+    "idle",
+    "rpg",
+    "gacha",
+    "palace"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "startingResources": {
+    "Silver": 5000,
+    "Grain": 5000,
+    "Soldiers": 3000,
+    "Gems": 100
+  },
+  "startingInventory": {
+    "item_retainer_ticket": 10,
+    "item_consort_ticket": 10
+  },
+  "startingOfficialRank": 1,
+  "startingRetainerIds": [
+    "retainer_01",
+    "retainer_02",
+    "retainer_03",
+    "retainer_04"
+  ],
+  "startingConsortIds": [
+    "consort_01"
+  ],
+  "levy": {
+    "baseMaxCharges": 3,
+    "silverRechargeSeconds": 1800,
+    "grainRechargeSeconds": 1800,
+    "soldiersRechargeSeconds": 1800,
+    "silverBaseAmount": 500,
+    "silverPoliticsMultiplier": 15.0,
+    "grainBaseAmount": 500,
+    "grainIntelligenceMultiplier": 15.0,
+    "soldiersBaseAmount": 300,
+    "soldiersCharismaMultiplier": 12.0,
+    "grainCostPerSoldier": 1.0
+  },
+  "offline": {
+    "maxOfflineSeconds": 86400,
+    "autoAccrueOfflineLevies": true,
+    "offlineLevyTickSeconds": 3600,
+    "offlineLevyEfficiency": 0.5
+  },
+  "consort": {
+    "maxVisitStamina": 3,
+    "visitStaminaRechargeSeconds": 1800,
+    "maxSummonEnergy": 3,
+    "summonEnergyRechargeSeconds": 1800,
+    "summonBaseIntimacyXp": 25.0,
+    "summonCharmXpMultiplier": 0.5,
+    "intimacyXpPerLevel": 100.0,
+    "baseHeirBirthChance": 0.25,
+    "heirBirthChancePerIntimacy": 0.01,
+    "maxHeirBirthChance": 0.65
+  },
+  "heir": {
+    "maxActiveHeirs": 3,
+    "nurtureCooldownSeconds": 3600,
+    "baseNurtureXp": 25.0,
+    "nurtureXpPerMotherCharm": 0.5,
+    "requiredNurtureXpForAdulthood": 100.0,
+    "baseAdultStatBonus": 150.0,
+    "adultStatBonusPerMotherIntimacy": 20.0,
+    "adultStatBonusPerMotherCharm": 5.0,
+    "defaultNamePrefix": "Heir"
+  },
+  "academy": {
+    "baseSlotCount": 2,
+    "trainingDurationSeconds": 10800,
+    "rewardSkillXp": 60.0,
+    "rewardAptitudeXp": 50.0
+  },
+  "campaign": {
+    "defeatSoldierLossRatio": 0.0,
+    "autoPromoteOfficialRank": true
+  }
+}

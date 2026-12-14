@@ -1,0 +1,228 @@
+{
+  "consorts": [
+    {
+      "id": "consort_c_01",
+      "name": "Maid Attendant A",
+      "title": "Outer Court Maid",
+      "rarity": "Common",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 6,
+      "baseBuffPercent": 0.02,
+      "buffPercentPerIntimacy": 0.01,
+      "maxBuffPercent": 1.2,
+      "linkedRetainerIds": [
+        "retainer_c_01",
+        "retainer_c_02"
+      ]
+    },
+    {
+      "id": "consort_c_02",
+      "name": "Maid Attendant B",
+      "title": "Pavilion Helper",
+      "rarity": "Common",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 6,
+      "baseBuffPercent": 0.02,
+      "buffPercentPerIntimacy": 0.01,
+      "maxBuffPercent": 1.2,
+      "linkedRetainerIds": [
+        "retainer_c_03",
+        "retainer_c_04"
+      ]
+    },
+    {
+      "id": "consort_c_03",
+      "name": "Garden Singer",
+      "title": "Courtyard Minstrel",
+      "rarity": "Common",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 7,
+      "baseBuffPercent": 0.025,
+      "buffPercentPerIntimacy": 0.01,
+      "maxBuffPercent": 1.3,
+      "linkedRetainerIds": [
+        "retainer_c_01",
+        "retainer_c_04"
+      ]
+    },
+    {
+      "id": "consort_r_01",
+      "name": "Silk Weaver",
+      "title": "Loom Artisan",
+      "rarity": "Rare",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 8,
+      "baseBuffPercent": 0.035,
+      "buffPercentPerIntimacy": 0.015,
+      "maxBuffPercent": 1.6,
+      "linkedRetainerIds": [
+        "retainer_r_01",
+        "retainer_r_02"
+      ]
+    },
+    {
+      "id": "consort_r_02",
+      "name": "Tea Artisan",
+      "title": "Pavilion Hostess",
+      "rarity": "Rare",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 8,
+      "baseBuffPercent": 0.035,
+      "buffPercentPerIntimacy": 0.015,
+      "maxBuffPercent": 1.6,
+      "linkedRetainerIds": [
+        "retainer_r_03",
+        "retainer_r_04"
+      ]
+    },
+    {
+      "id": "consort_r_03",
+      "name": "Court Poetess",
+      "title": "Verse Composer",
+      "rarity": "Rare",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 9,
+      "baseBuffPercent": 0.04,
+      "buffPercentPerIntimacy": 0.015,
+      "maxBuffPercent": 1.8,
+      "linkedRetainerIds": [
+        "retainer_r_01",
+        "retainer_r_03"
+      ]
+    },
+    {
+      "id": "consort_01",
+      "name": "Companion Alpha",
+      "title": "Court Attendant",
+      "rarity": "SR",
+      "isGachaExclusive": false,
+      "baseIntimacy": 1,
+      "baseCharm": 10,
+      "baseBuffPercent": 0.05,
+      "buffPercentPerIntimacy": 0.02,
+      "maxBuffPercent": 2.0,
+      "linkedRetainerIds": [
+        "retainer_01",
+        "retainer_02"
+      ]
+    },
+    {
+      "id": "consort_02",
+      "name": "Companion Beta",
+      "title": "Scholarly Confidant",
+      "rarity": "SR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 1,
+      "baseCharm": 12,
+      "baseBuffPercent": 0.06,
+      "buffPercentPerIntimacy": 0.025,
+      "maxBuffPercent": 2.5,
+      "linkedRetainerIds": [
+        "retainer_03",
+        "retainer_04"
+      ]
+    },
+    {
+      "id": "consort_03",
+      "name": "Companion Gamma",
+      "title": "Noble Consort",
+      "rarity": "SSR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 2,
+      "baseCharm": 15,
+      "baseBuffPercent": 0.08,
+      "buffPercentPerIntimacy": 0.03,
+      "maxBuffPercent": 3.0,
+      "linkedRetainerIds": [
+        "retainer_05",
+        "retainer_01"
+      ]
+    },
+    {
+      "id": "consort_04",
+      "name": "Companion Delta",
+      "title": "Imperial Favorite",
+      "rarity": "SSR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 2,
+      "baseCharm": 18,
+      "baseBuffPercent": 0.10,
+      "buffPercentPerIntimacy": 0.035,
+      "maxBuffPercent": 3.5,
+      "linkedRetainerIds": [
+        "retainer_06",
+        "retainer_02"
+      ]
+    },
+    {
+      "id": "consort_ssr_01",
+      "name": "Companion Epsilon",
+      "title": "Moonlit Musician",
+      "rarity": "SSR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 3,
+      "baseCharm": 22,
+      "baseBuffPercent": 0.11,
+      "buffPercentPerIntimacy": 0.035,
+      "maxBuffPercent": 4.0,
+      "linkedRetainerIds": [
+        "retainer_ssr_01",
+        "retainer_03"
+      ]
+    },
+    {
+      "id": "consort_ssr_02",
+      "name": "Companion Zeta",
+      "title": "Jade Envoy",
+      "rarity": "SSR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 3,
+      "baseCharm": 22,
+      "baseBuffPercent": 0.11,
+      "buffPercentPerIntimacy": 0.035,
+      "maxBuffPercent": 4.0,
+      "linkedRetainerIds": [
+        "retainer_ssr_02",
+        "retainer_04"
+      ]
+    },
+    {
+      "id": "consort_ur_01",
+      "name": "Celestial Empress A",
+      "title": "Phoenix Sovereign",
+      "rarity": "UR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 5,
+      "baseCharm": 30,
+      "baseBuffPercent": 0.15,
+      "buffPercentPerIntimacy": 0.045,
+      "maxBuffPercent": 5.5,
+      "linkedRetainerIds": [
+        "retainer_ur_01",
+        "retainer_05"
+      ]
+    },
+    {
+      "id": "consort_ur_02",
+      "name": "Celestial Empress B",
+      "title": "Starlight Matriarch",
+      "rarity": "UR",
+      "isGachaExclusive": true,
+      "baseIntimacy": 5,
+      "baseCharm": 30,
+      "baseBuffPercent": 0.15,
+      "buffPercentPerIntimacy": 0.045,
+      "maxBuffPercent": 5.5,
+      "linkedRetainerIds": [
+        "retainer_ur_02",
+        "retainer_06"
+      ]
+    }
+  ]
+}

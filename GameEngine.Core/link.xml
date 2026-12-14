@@ -1,0 +1,7 @@
+<linker>
+  <!-- Preserve all GameEngine.Core DTOs, converters (BigNumberJsonConverter), and reflection-deserialized state/config types under IL2CPP code stripping. -->
+  <assembly fullname="GameEngine.Core" preserve="all" />
+  <assembly fullname="Newtonsoft.Json">
+    <type fullname="Newtonsoft.Json.Converters.StringEnumConverter" preserve="all" />
+  </assembly>
+</linker>

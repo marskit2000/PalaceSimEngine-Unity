@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Estate — PalaceSimEngine Visual GUI</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <div id="floatingLayer" class="floating-layer"></div>
+
+  <!-- IMPERIAL TOP HUD -->
+  <header class="imperial-hud">
+    <div class="hud-left">
+      <div id="lordPortraitBox" class="lord-portrait-frame"></div>
+      <div class="lord-meta">
+        <div class="lord-rank-row">
+          <span id="rankTitle" class="rank-banner">Loading...</span>
+          <span class="power-pill"><span id="powerIcon"></span> Power <strong id="powerVal">0</strong></span>
+        </div>
+        <div class="prestige-bar-wrap">
+          <div class="prestige-bar"><div id="prestigeFill" class="prestige-fill" style="width:0%"></div></div>
+          <span class="prestige-label">Prestige <strong id="prestigeVal">0</strong><span id="nextRankSpan"></span></span>
+        </div>
+        <div class="attr-strip">
+          <span>⚔ Force <strong id="attrForce">0</strong></span>
+          <span>📜 Int <strong id="attrInt">0</strong></span>
+          <span>⚖ Pol <strong id="attrPol">0</strong></span>
+          <span>🪭 Cha <strong id="attrCha">0</strong></span>
+          <span>👶 Heir +<strong id="heirBonusVal">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="treasury-strip">
+        <div class="resource-pill"><span id="icoSilver"></span><div><small>Silver</small><strong id="curSilver">0</strong></div></div>
+        <div class="resource-pill"><span id="icoGrain"></span><div><small>Grain</small><strong id="curGrain">0</strong></div></div>
+        <div class="resource-pill"><span id="icoSoldiers"></span><div><small>Soldiers</small><strong id="curSoldiers">0</strong></div></div>
+        <div class="resource-pill"><span id="icoGems"></span><div><small>Gems</small><strong id="curGems">0</strong></div></div>
+      </div>
+
+      <div class="utility-strip">
+        <span class="clock-chip">🕰 <span id="clockVal">--</span> <em id="clockOffset">Live</em></span>
+        <button class="util-btn" onclick="advanceTime(1800, false)">+30m</button>
+        <button class="util-btn" onclick="advanceTime(10800, false)">+3h</button>
+        <button class="util-btn util-gold" onclick="advanceTime(28800, true)">+8h Offline</button>
+        <button class="util-btn util-gold" onclick="advanceTime(86400, true)">+24h Offline</button>
+        <button class="util-btn" onclick="openSaveModal()">Ledger JSON</button>
+        <button class="util-btn" onclick="toggleChronicle()">📜 Chronicle</button>
+        <button class="util-btn util-danger" onclick="resetGame()">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <!-- MAIN PALACE VIEWPORT -->
+  <main class="stage-shell">
+    <!-- VIEW: PALACE MAP -->
+    <section id="view-map" class="room-view active">
+      <div class="map-frame">
+        <div class="map-header-overlay">
+          <h1>Imperial Estate</h1>
+          <p>Click any hall in the courtyard to manage court affairs, retainers, consorts, heirs, academy, or campaign battles.</p>
+        </div>
+        <div id="palaceMapContainer" class="palace-map-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: COURT LEVIES -->
+    <section id="view-levies" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>🏛 Grand Audience Hall — Court Levies</h2>
+          <p>Issue imperial decrees to collect Silver (Politics), Grain (Intelligence), and recruit Soldiers (Charisma, consumes Grain).</p>
+        </div>
+        <div class="room-actions">
+          <button class="btn-imperial btn-gold" onclick="postAction('/api/levy/all')">Collect All Available</button>
+          <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+        </div>
+      </div>
+      <div id="leviesGrid" class="card-grid-3"></div>
+    </section>
+
+    <!-- VIEW: RETAINERS -->
+    <section id="view-retainers" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>⚔ Hall of Retainers</h2>
+          <p>Promote retainers with Silver to scale Combat Power and Levy yields. Formula: <code>(Base × Lv × AptMult) + Flat + ConsortBuff</code></p>
+        </div>
+        <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+      </div>
+      <div id="retainersGrid" class="card-grid-2"></div>
+      <h3 class="scroll-divider">Unrecruited Retainers (Unlock in Campaign)</h3>
+      <div id="lockedRetainersGrid" class="card-grid-3"></div>
+    </section>
+
+    <!-- VIEW: CAMPAIGN -->
+    <section id="view-campaign" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>🚩 War Command Gate — Imperial Campaign</h2>
+          <p>Deploy your army against rival warlords. Casualties: <code>ceil(EnemyHP / PlayerTotalForce)</code>.</p>
+        </div>
+        <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+      </div>
+      <div id="campaignArena" class="battle-arena"></div>
+      <h3 class="scroll-divider">Campaign Trail</h3>
+      <div id="stagesTrail" class="stages-trail"></div>
+    </section>
+
+    <!-- VIEW: CONSORTS -->
+    <section id="view-consorts" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>🌸 Inner Pavilion — Consorts &amp; Visits</h2>
+          <p>Visit the city to encounter new Consorts &amp; treasures, or hold private Summons to grow Intimacy and welcome Heirs.</p>
+        </div>
+        <div class="room-actions">
+          <button id="btnVisit" class="btn-imperial btn-crimson" onclick="postAction('/api/consorts/visit')">🏮 Perform Visit</button>
+          <button id="btnSummon" class="btn-imperial btn-gold" onclick="postAction('/api/consorts/summon')">✨ Random Summon</button>
+          <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+        </div>
+      </div>
+      <div id="consortMeters" class="meters-strip"></div>
+      <div id="consortsGrid" class="card-grid-2"></div>
+      <h3 class="scroll-divider">Unmet Companions</h3>
+      <div id="lockedConsortsGrid" class="card-grid-3"></div>
+    </section>
+
+    <!-- VIEW: HEIRS -->
+    <section id="view-heirs" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>👶 Royal Nursery — Heirs</h2>
+          <p>Nurture young heirs on their timestamp schedule until adulthood to gain permanent flat bonuses to all 4 attributes.</p>
+        </div>
+        <div class="room-actions">
+          <button class="btn-imperial btn-gold" onclick="postAction('/api/heirs/nurture-all')">Nurture All Ready</button>
+          <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+        </div>
+      </div>
+      <h3 id="activeHeirsTitle" class="scroll-divider">Active Heirs</h3>
+      <div id="activeHeirsGrid" class="card-grid-3"></div>
+      <h3 id="adultHeirsTitle" class="scroll-divider">Graduated Noble Heirs</h3>
+      <div id="adultHeirsGrid" class="card-grid-3"></div>
+    </section>
+
+    <!-- VIEW: ACADEMY -->
+    <section id="view-academy" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>📚 Imperial Academy</h2>
+          <p id="academyHint">Assign retainers to fixed-duration training halls to earn SkillXP and AptitudeXP.</p>
+        </div>
+        <div class="room-actions">
+          <button class="btn-imperial btn-gold" onclick="postAction('/api/academy/collect')">Collect Completed</button>
+          <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+        </div>
+      </div>
+      <div id="academyGrid" class="card-grid-2"></div>
+    </section>
+
+    <!-- VIEW: GACHA SUMMON ALTAR -->
+    <section id="view-gacha" class="room-view">
+      <div class="room-header">
+        <div>
+          <h2>🌟 Celestial Summon Altar — Gacha</h2>
+          <p>Two dedicated pools summoning ONLY <strong>Retainers</strong> or <strong>Consorts</strong> across 5 tiers (Common 55% · Rare 28% · SR 14% · SSR 2.5% · UR 0.5%). Duplicates convert to Shards.</p>
+        </div>
+        <button class="btn-imperial btn-ghost" onclick="openRoom('map')">← Palace Map</button>
+      </div>
+      <div id="gachaBannersGrid" class="card-grid-2"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM PALACE NAVIGATION DOCK -->
+  <nav class="palace-dock">
+    <button class="dock-btn active" data-room="map" onclick="openRoom('map')">🏯<span>Palace</span></button>
+    <button class="dock-btn" data-room="levies" onclick="openRoom('levies')">🏛<span>Levies</span><em class="dock-badge" id="badge-levies"></em></button>
+    <button class="dock-btn" data-room="retainers" onclick="openRoom('retainers')">⚔<span>Retainers</span><em class="dock-badge" id="badge-retainers"></em></button>
+    <button class="dock-btn" data-room="campaign" onclick="openRoom('campaign')">🚩<span>Campaign</span><em class="dock-badge" id="badge-campaign"></em></button>
+    <button class="dock-btn" data-room="consorts" onclick="openRoom('consorts')">🌸<span>Consorts</span><em class="dock-badge" id="badge-consorts"></em></button>
+    <button class="dock-btn" data-room="heirs" onclick="openRoom('heirs')">👶<span>Heirs</span><em class="dock-badge" id="badge-heirs"></em></button>
+    <button class="dock-btn" data-room="academy" onclick="openRoom('academy')">📚<span>Academy</span><em class="dock-badge" id="badge-academy"></em></button>
+    <button class="dock-btn" data-room="gacha" onclick="openRoom('gacha')">🌟<span>Summon</span><em class="dock-badge" id="badge-gacha"></em></button>
+  </nav>
+
+  <!-- SLIDE-OUT EVENT CHRONICLE DRAWER -->
+  <aside id="chronicleDrawer" class="chronicle-drawer hidden">
+    <div class="chronicle-head">
+      <h3>📜 Imperial Chronicle (GameEventBus)</h3>
+      <button class="util-btn" onclick="toggleChronicle()">✕</button>
+    </div>
+    <div id="eventLog" class="chronicle-list"></div>
+  </aside>
+
+  <!-- DRAMATIC OVERLAY MODAL (BATTLE RESULT / CONSORT ENCOUNTER / OFFLINE REPORT) -->
+  <div id="dramaModal" class="modal-backdrop hidden" onclick="closeDramaModal()">
+    <div id="dramaCard" class="drama-card" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- SAVE / LOAD LEDGER MODAL -->
+  <div id="saveModal" class="modal-backdrop hidden" onclick="closeSaveModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>📜 Imperial Ledger — PlayerState JSON</h3>
+        <button class="util-btn" onclick="closeSaveModal()">Close</button>
+      </div>
+      <textarea id="saveJsonText" rows="15" spellcheck="false"></textarea>
+      <div class="modal-footer">
+        <label><input type="checkbox" id="chkProcessOffline" checked /> Process Offline Progress on Load</label>
+        <div class="room-actions">
+          <button class="btn-imperial btn-ghost" onclick="copySaveJson()">Copy JSON</button>
+          <button class="btn-imperial btn-gold" onclick="importSaveJson()">Load State</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="portraits.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

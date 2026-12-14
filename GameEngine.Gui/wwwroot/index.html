@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PalaceSimEngine — Mechanics Test GUI</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="player-badge">
+        <div class="avatar-placeholder">LORD</div>
+        <div>
+          <div id="rankTitle" class="rank-title">Loading...</div>
+          <div class="subline">
+            Prestige: <strong id="prestigeVal">0</strong>
+            <span id="nextRankSpan"></span> |
+            Combat Power: <strong id="powerVal">0</strong>
+          </div>
+          <div class="subline attrs-line">
+            Force: <strong id="attrForce">0</strong> |
+            Int: <strong id="attrInt">0</strong> |
+            Pol: <strong id="attrPol">0</strong> |
+            Cha: <strong id="attrCha">0</strong> |
+            Heir Bonus: <strong id="heirBonusVal">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="currencies">
+        <div class="currency-box"><span>Silver</span><strong id="curSilver">0</strong></div>
+        <div class="currency-box"><span>Grain</span><strong id="curGrain">0</strong></div>
+        <div class="currency-box"><span>Soldiers</span><strong id="curSoldiers">0</strong></div>
+        <div class="currency-box"><span>Gems</span><strong id="curGems">0</strong></div>
+      </div>
+    </div>
+
+    <div class="debug-toolbar">
+      <div class="clock-group">
+        <span>Clock: <strong id="clockVal">--</strong></span>
+        <span class="tag" id="clockOffset">Live</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-sm" onclick="advanceTime(1800, false)">+30m</button>
+        <button class="btn btn-sm" onclick="advanceTime(3600, false)">+1h</button>
+        <button class="btn btn-sm" onclick="advanceTime(10800, false)">+3h</button>
+        <button class="btn btn-sm btn-accent" onclick="advanceTime(28800, true)">+8h Offline Sim</button>
+        <button class="btn btn-sm btn-accent" onclick="advanceTime(86400, true)">+24h Offline Sim</button>
+        <button class="btn btn-sm" onclick="openSaveModal()">Save / Load JSON</button>
+        <button class="btn btn-sm btn-danger" onclick="resetGame()">New Game</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="layout">
+    <main class="main-panel">
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="levies" onclick="switchTab('levies')">1. Court Levies</button>
+        <button class="tab-btn" data-tab="retainers" onclick="switchTab('retainers')">2. Retainers</button>
+        <button class="tab-btn" data-tab="campaign" onclick="switchTab('campaign')">3. Campaign</button>
+        <button class="tab-btn" data-tab="consorts" onclick="switchTab('consorts')">4. Consorts</button>
+        <button class="tab-btn" data-tab="heirs" onclick="switchTab('heirs')">5. Heirs</button>
+        <button class="tab-btn" data-tab="academy" onclick="switchTab('academy')">6. Academy</button>
+        <button class="tab-btn" data-tab="gacha" onclick="switchTab('gacha')">7. Gacha Summon</button>
+      </nav>
+
+      <!-- TAB 1: LEVIES -->
+      <section id="tab-levies" class="tab-panel active">
+        <div class="section-head">
+          <div>
+            <h2>Court Levies (Resource Collection)</h2>
+            <p class="hint">Silver scales with Politics, Grain with Intelligence, Soldiers with Charisma (capped by &amp; consuming Grain).</p>
+          </div>
+          <button class="btn btn-primary" onclick="postAction('/api/levy/all')">Collect All Available</button>
+        </div>
+        <div id="leviesGrid" class="grid-3"></div>
+      </section>
+
+      <!-- TAB 2: RETAINERS -->
+      <section id="tab-retainers" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Retainers</h2>
+            <p class="hint">Formula: <code>(BaseStat * Level * AptitudeMultiplier) + FlatBonuses + ConsortBuffs</code></p>
+          </div>
+        </div>
+        <div id="retainersGrid" class="grid-2"></div>
+        <h3 class="subsection-title">Locked Retainers</h3>
+        <div id="lockedRetainersGrid" class="grid-3"></div>
+      </section>
+
+      <!-- TAB 3: CAMPAIGN -->
+      <section id="tab-campaign" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Campaign Stages</h2>
+            <p class="hint">Formula: <code>SoldiersLost = ceil(EnemyHP / PlayerTotalForce)</code>. Requires <code>Soldiers &gt;= SoldiersLost</code>.</p>
+          </div>
+        </div>
+        <div id="currentStageCard" class="stage-hero"></div>
+        <h3 class="subsection-title">All Stages</h3>
+        <div id="stagesList" class="stages-list"></div>
+      </section>
+
+      <!-- TAB 4: CONSORTS -->
+      <section id="tab-consorts" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Consorts &amp; Visits</h2>
+            <p class="hint">Perform Visits to roll the weighted JSON gacha drop table; Random Summon grants Intimacy XP &amp; chance of Heir birth.</p>
+          </div>
+          <div class="btn-group">
+            <button id="btnVisit" class="btn btn-primary" onclick="postAction('/api/consorts/visit')">Perform Visit</button>
+            <button id="btnSummon" class="btn btn-accent" onclick="postAction('/api/consorts/summon')">Random Summon</button>
+          </div>
+        </div>
+        <div id="consortMeters" class="meters-bar"></div>
+        <div id="consortsGrid" class="grid-2"></div>
+        <h3 class="subsection-title">Locked Consorts (Unlock via Visits)</h3>
+        <div id="lockedConsortsGrid" class="grid-3"></div>
+      </section>
+
+      <!-- TAB 5: HEIRS -->
+      <section id="tab-heirs" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Heir Nursery (Timestamp Queue)</h2>
+            <p class="hint">Nurture heirs periodically until they reach adulthood to earn permanent flat stats on PlayerState.</p>
+          </div>
+          <button class="btn btn-primary" onclick="postAction('/api/heirs/nurture-all')">Nurture All Ready</button>
+        </div>
+        <h3 class="subsection-title" id="activeHeirsTitle">Active Heirs</h3>
+        <div id="activeHeirsGrid" class="grid-3"></div>
+        <h3 class="subsection-title" id="adultHeirsTitle">Graduated Adult Heirs</h3>
+        <div id="adultHeirsGrid" class="grid-3"></div>
+      </section>
+
+      <!-- TAB 6: ACADEMY -->
+      <section id="tab-academy" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Imperial Academy (Training Queue)</h2>
+            <p class="hint" id="academyHint">Assign retainers to fixed-duration training slots to earn SkillXP and AptitudeXP.</p>
+          </div>
+          <button class="btn btn-primary" onclick="postAction('/api/academy/collect')">Collect Completed</button>
+        </div>
+        <div id="academyGrid" class="grid-2"></div>
+      </section>
+
+      <!-- TAB 7: GACHA -->
+      <section id="tab-gacha" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Gacha Summon (Retainer &amp; Consort Pools)</h2>
+            <p class="hint">Two dedicated pools summoning ONLY Retainers or Consorts across 5 tiers (Common 55% / Rare 28% / SR 14% / SSR 2.5% / UR 0.5%). Duplicates convert into Shards.</p>
+          </div>
+        </div>
+        <div id="gachaBannersGrid" class="grid-2"></div>
+        <h3 class="subsection-title">Latest Pull Results</h3>
+        <div id="gachaResultsGrid" class="grid-3"></div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h3>Engine Event Log</h3>
+        <span class="hint">GameEventBus stream</span>
+      </div>
+      <div id="eventLog" class="event-log"></div>
+    </aside>
+  </div>
+
+  <!-- SAVE / LOAD MODAL -->
+  <div id="saveModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>SaveManager — PlayerState JSON</h3>
+        <button class="btn btn-sm" onclick="closeSaveModal()">Close</button>
+      </div>
+      <p class="hint">Inspect serialized <code>PlayerState</code> JSON or paste modified JSON to load back into the engine.</p>
+      <textarea id="saveJsonText" rows="16" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <label class="checkbox-label">
+          <input type="checkbox" id="chkProcessOffline" checked />
+          Process Offline Progress on Load
+        </label>
+        <div class="btn-group">
+          <button class="btn" onclick="copySaveJson()">Copy JSON</button>
+          <button class="btn btn-primary" onclick="importSaveJson()">Load JSON into Engine</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>

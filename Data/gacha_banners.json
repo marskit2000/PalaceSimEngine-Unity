@@ -1,0 +1,114 @@
+{
+  "banners": [
+    {
+      "id": "banner_retainer_summon",
+      "name": "Retainer Summon",
+      "description": "Dedicated Retainer pool across all 5 tiers (Common 55%, Rare 28%, SR 14%, SSR 2.5%, UR 0.5%). Duplicates convert to Shards.",
+      "pityGroupId": "retainer",
+      "startUnixTime": 0,
+      "endUnixTime": 0,
+      "ticketItemId": "item_retainer_ticket",
+      "ticketDisplayName": "Retainer Summon Ticket",
+      "ticketCostPerPull": 1,
+      "gemCostPerPull": 100,
+      "tenPullGemCost": 900,
+      "tenPullBonusPulls": 1,
+      "dailyFreePullCooldownSeconds": 86400,
+      "rarityRates": {
+        "UR": 0.005,
+        "SSR": 0.025,
+        "SR": 0.14,
+        "Rare": 0.28,
+        "Common": 0.55
+      },
+      "pity": {
+        "srGuaranteeInterval": 10,
+        "ssrHardPity": 50,
+        "urSoftPityStart": 100,
+        "urSoftPityRateIncrement": 0.015,
+        "urHardPity": 150,
+        "featuredRateUpChance": 0.50
+      },
+      "featuredEntryIds": [
+        "ret_ur_01"
+      ],
+      "pool": [
+        { "id": "ret_ur_01", "rarity": "UR", "rewardType": "Retainer", "targetId": "retainer_ur_01", "weight": 50 },
+        { "id": "ret_ur_02", "rarity": "UR", "rewardType": "Retainer", "targetId": "retainer_ur_02", "weight": 50 },
+
+        { "id": "ret_ssr_01", "rarity": "SSR", "rewardType": "Retainer", "targetId": "retainer_ssr_01", "weight": 30 },
+        { "id": "ret_ssr_02", "rarity": "SSR", "rewardType": "Retainer", "targetId": "retainer_ssr_02", "weight": 30 },
+        { "id": "ret_ssr_03", "rarity": "SSR", "rewardType": "Retainer", "targetId": "retainer_05", "weight": 20 },
+        { "id": "ret_ssr_04", "rarity": "SSR", "rewardType": "Retainer", "targetId": "retainer_06", "weight": 20 },
+
+        { "id": "ret_sr_01", "rarity": "SR", "rewardType": "Retainer", "targetId": "retainer_01", "weight": 25 },
+        { "id": "ret_sr_02", "rarity": "SR", "rewardType": "Retainer", "targetId": "retainer_02", "weight": 25 },
+        { "id": "ret_sr_03", "rarity": "SR", "rewardType": "Retainer", "targetId": "retainer_03", "weight": 25 },
+        { "id": "ret_sr_04", "rarity": "SR", "rewardType": "Retainer", "targetId": "retainer_04", "weight": 25 },
+
+        { "id": "ret_r_01", "rarity": "Rare", "rewardType": "Retainer", "targetId": "retainer_r_01", "weight": 25 },
+        { "id": "ret_r_02", "rarity": "Rare", "rewardType": "Retainer", "targetId": "retainer_r_02", "weight": 25 },
+        { "id": "ret_r_03", "rarity": "Rare", "rewardType": "Retainer", "targetId": "retainer_r_03", "weight": 25 },
+        { "id": "ret_r_04", "rarity": "Rare", "rewardType": "Retainer", "targetId": "retainer_r_04", "weight": 25 },
+
+        { "id": "ret_c_01", "rarity": "Common", "rewardType": "Retainer", "targetId": "retainer_c_01", "weight": 25 },
+        { "id": "ret_c_02", "rarity": "Common", "rewardType": "Retainer", "targetId": "retainer_c_02", "weight": 25 },
+        { "id": "ret_c_03", "rarity": "Common", "rewardType": "Retainer", "targetId": "retainer_c_03", "weight": 25 },
+        { "id": "ret_c_04", "rarity": "Common", "rewardType": "Retainer", "targetId": "retainer_c_04", "weight": 25 }
+      ]
+    },
+    {
+      "id": "banner_consort_summon",
+      "name": "Consort Summon",
+      "description": "Dedicated Consort pool across all 5 tiers (Common 55%, Rare 28%, SR 14%, SSR 2.5%, UR 0.5%). Duplicates convert to Shards.",
+      "pityGroupId": "consort",
+      "startUnixTime": 0,
+      "endUnixTime": 0,
+      "ticketItemId": "item_consort_ticket",
+      "ticketDisplayName": "Consort Summon Ticket",
+      "ticketCostPerPull": 1,
+      "gemCostPerPull": 100,
+      "tenPullGemCost": 900,
+      "tenPullBonusPulls": 1,
+      "dailyFreePullCooldownSeconds": 86400,
+      "rarityRates": {
+        "UR": 0.005,
+        "SSR": 0.025,
+        "SR": 0.14,
+        "Rare": 0.28,
+        "Common": 0.55
+      },
+      "pity": {
+        "srGuaranteeInterval": 10,
+        "ssrHardPity": 50,
+        "urSoftPityStart": 100,
+        "urSoftPityRateIncrement": 0.015,
+        "urHardPity": 150,
+        "featuredRateUpChance": 0.50
+      },
+      "featuredEntryIds": [
+        "con_ur_01"
+      ],
+      "pool": [
+        { "id": "con_ur_01", "rarity": "UR", "rewardType": "Consort", "targetId": "consort_ur_01", "weight": 50 },
+        { "id": "con_ur_02", "rarity": "UR", "rewardType": "Consort", "targetId": "consort_ur_02", "weight": 50 },
+
+        { "id": "con_ssr_01", "rarity": "SSR", "rewardType": "Consort", "targetId": "consort_ssr_01", "weight": 25 },
+        { "id": "con_ssr_02", "rarity": "SSR", "rewardType": "Consort", "targetId": "consort_ssr_02", "weight": 25 },
+        { "id": "con_ssr_03", "rarity": "SSR", "rewardType": "Consort", "targetId": "consort_03", "weight": 25 },
+        { "id": "con_ssr_04", "rarity": "SSR", "rewardType": "Consort", "targetId": "consort_04", "weight": 25 },
+
+        { "id": "con_sr_01", "rarity": "SR", "rewardType": "Consort", "targetId": "consort_01", "weight": 50 },
+        { "id": "con_sr_02", "rarity": "SR", "rewardType": "Consort", "targetId": "consort_02", "weight": 50 },
+
+        { "id": "con_r_01", "rarity": "Rare", "rewardType": "Consort", "targetId": "consort_r_01", "weight": 34 },
+        { "id": "con_r_02", "rarity": "Rare", "rewardType": "Consort", "targetId": "consort_r_02", "weight": 33 },
+        { "id": "con_r_03", "rarity": "Rare", "rewardType": "Consort", "targetId": "consort_r_03", "weight": 33 },
+
+        { "id": "con_c_01", "rarity": "Common", "rewardType": "Consort", "targetId": "consort_c_01", "weight": 34 },
+        { "id": "con_c_02", "rarity": "Common", "rewardType": "Consort", "targetId": "consort_c_02", "weight": 33 },
+        { "id": "con_c_03", "rarity": "Common", "rewardType": "Consort", "targetId": "consort_c_03", "weight": 33 }
+      ]
+    }
+  ]
+}

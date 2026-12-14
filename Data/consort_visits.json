@@ -1,0 +1,64 @@
+{
+  "dropTable": [
+    {
+      "id": "visit_boost_intimacy_major",
+      "description": "Moonlit Stroll with an Owned Companion",
+      "weight": 18,
+      "rewardType": "RandomConsortIntimacy",
+      "amount": 3
+    },
+    {
+      "id": "visit_boost_intimacy_minor",
+      "description": "Private Tea with an Owned Companion",
+      "weight": 20,
+      "rewardType": "RandomConsortIntimacy",
+      "amount": 2
+    },
+    {
+      "id": "visit_boost_charm_major",
+      "description": "Gift Imperial Silk to an Owned Companion",
+      "weight": 18,
+      "rewardType": "RandomConsortCharm",
+      "amount": 5
+    },
+    {
+      "id": "visit_consort_shards",
+      "description": "Keepsake Token from an Owned Companion",
+      "weight": 14,
+      "rewardType": "RandomOwnedConsortShards",
+      "amount": 5
+    },
+    {
+      "id": "visit_resource_silver",
+      "description": "Merchant Tribute",
+      "weight": 11,
+      "rewardType": "Resource",
+      "currencyType": "Silver",
+      "amount": 4000
+    },
+    {
+      "id": "visit_resource_grain",
+      "description": "Harvest Donation",
+      "weight": 9,
+      "rewardType": "Resource",
+      "currencyType": "Grain",
+      "amount": 4000
+    },
+    {
+      "id": "visit_resource_soldiers",
+      "description": "Volunteer Recruits",
+      "weight": 5,
+      "rewardType": "Resource",
+      "currencyType": "Soldiers",
+      "amount": 1500
+    },
+    {
+      "id": "visit_resource_gems",
+      "description": "Rare Trinket Discovery",
+      "weight": 5,
+      "rewardType": "Resource",
+      "currencyType": "Gems",
+      "amount": 30
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "stages": [
+    {
+      "stageId": 1,
+      "name": "Frontier Outpost I",
+      "enemyName": "Bandit Scout Band",
+      "enemyHp": 50000,
+      "rewardSilver": 3000,
+      "rewardGrain": 1500,
+      "rewardPrestige": 200,
+      "rewardGems": 10
+    },
+    {
+      "stageId": 2,
+      "name": "Frontier Outpost II",
+      "enemyName": "Raider Vanguard",
+      "enemyHp": 400000,
+      "rewardSilver": 7500,
+      "rewardGrain": 3500,
+      "rewardPrestige": 300,
+      "rewardGems": 15
+    },
+    {
+      "stageId": 3,
+      "name": "River Crossing",
+      "enemyName": "Rogue Garrison",
+      "enemyHp": 3000000,
+      "rewardSilver": 18000,
+      "rewardGrain": 8000,
+      "rewardPrestige": 450,
+      "rewardGems": 20
+    },
+    {
+      "stageId": 4,
+      "name": "Border Fortress",
+      "enemyName": "Fortress Captain",
+      "enemyHp": 25000000,
+      "rewardSilver": 45000,
+      "rewardGrain": 20000,
+      "rewardPrestige": 650,
+      "rewardGems": 30,
+      "unlockRetainerId": "retainer_05"
+    },
+    {
+      "stageId": 5,
+      "name": "Northern Pass",
+      "enemyName": "Ironclad Battalion",
+      "enemyHp": 180000000,
+      "rewardSilver": 110000,
+      "rewardGrain": 50000,
+      "rewardPrestige": 900,
+      "rewardGems": 35
+    },
+    {
+      "stageId": 6,
+      "name": "Canyon Stronghold",
+      "enemyName": "Warlord Lieutenant",
+      "enemyHp": 1200000000,
+      "rewardSilver": 260000,
+      "rewardGrain": 120000,
+      "rewardPrestige": 1200,
+      "rewardGems": 40
+    },
+    {
+      "stageId": 7,
+      "name": "Eastern Citadel",
+      "enemyName": "Citadel Warden",
+      "enemyHp": 8000000000,
+      "rewardSilver": 600000,
+      "rewardGrain": 280000,
+      "rewardPrestige": 1600,
+      "rewardGems": 50
+    },
+    {
+      "stageId": 8,
+      "name": "Imperial Highway",
+      "enemyName": "Rebel Commander",
+      "enemyHp": 45000000000,
+      "rewardSilver": 1400000,
+      "rewardGrain": 650000,
+      "rewardPrestige": 2200,
+      "rewardGems": 60,
+      "unlockRetainerId": "retainer_06"
+    },
+    {
+      "stageId": 9,
+      "name": "Outer Capital Wall",
+      "enemyName": "Usurper Vanguard",
+      "enemyHp": 250000000000,
+      "rewardSilver": 3200000,
+      "rewardGrain": 1500000,
+      "rewardPrestige": 3000,
+      "rewardGems": 75
+    },
+    {
+      "stageId": 10,
+      "name": "Inner Palace Gate",
+      "enemyName": "Imperial Guard General",
+      "enemyHp": 1500000000000,
+      "rewardSilver": 7500000,
+      "rewardGrain": 3500000,
+      "rewardPrestige": 4000,
+      "rewardGems": 100
+    },
+    {
+      "stageId": 11,
+      "name": "Sovereign Courtyard",
+      "enemyName": "Rival Chancellor",
+      "enemyHp": 8500000000000,
+      "rewardSilver": 18000000,
+      "rewardGrain": 8500000,
+      "rewardPrestige": 5500,
+      "rewardGems": 125
+    },
+    {
+      "stageId": 12,
+      "name": "Grand Throne Hall",
+      "enemyName": "Sovereign Warlord",
+      "enemyHp": 40000000000000,
+      "rewardSilver": 45000000,
+      "rewardGrain": 20000000,
+      "rewardPrestige": 8000,
+      "rewardGems": 200
+    }
+  ]
+}
